@@ -1,0 +1,188 @@
+On the first step you have to add the upload section to your config file:
+
+<div style="color: black; background-color: white;">
+
+<pre><span style="color: blue;"><</span><span style="color: #a31515;">configuration</span><span style="color: blue;">></span>
+  <span style="color: blue;"><</span><span style="color: #a31515;">configSections</span><span style="color: blue;">></span>
+    <span style="color: blue;"><</span><span style="color: #a31515;">section</span> <span style="color: red;">name</span><span style="color: blue;">=</span><span style="color: black;">"</span><span style="color: blue;">upload</span><span style="color: black;">"</span> <span style="color: red;">type</span><span style="color: blue;">=</span><span style="color: black;">"</span><span style="color: blue;">OmidID.IO.SaveMedia.Config.UploadSettings, OmidID.IO.SaveMedia, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null</span><span style="color: black;">"</span> <span style="color: blue;">/></span>
+  <span style="color: blue;"></</span><span style="color: #a31515;">configSections</span><span style="color: blue;">></span>
+<span style="color: blue;"></</span><span style="color: #a31515;">configuration</span><span style="color: blue;">></span>
+</pre>
+
+</div>
+
+now you can add the upload section to your config file:
+
+<div style="color: black; background-color: white;">
+
+<pre><span style="color: blue;"><</span><span style="color: #a31515;">configuration</span><span style="color: blue;">></span>
+  <upload default="">
+    <span style="color: blue;"><</span><span style="color: #a31515;">items</span><span style="color: blue;">></span>
+      ...
+    <span style="color: blue;"></</span><span style="color: #a31515;">items</span><span style="color: blue;">></span>
+    <span style="color: blue;"><</span><span style="color: #a31515;">modules</span><span style="color: blue;">></span>
+      ...
+    <span style="color: blue;"></</span><span style="color: #a31515;">modules</span><span style="color: blue;">></span>
+    <span style="color: blue;"><</span><span style="color: #a31515;">handlers</span><span style="color: blue;">></span>
+      ...
+    <span style="color: blue;"></</span><span style="color: #a31515;">handlers</span><span style="color: blue;">></span>
+  <span style="color: blue;"></</span><span style="color: #a31515;">upload</span><span style="color: blue;">></span>
+<span style="color: blue;"></</span><span style="color: #a31515;">configuration</span><span style="color: blue;">></span>
+</pre>
+
+</div>
+
+**1\. The <span style="text-decoration: underline;">items</span> section:**
+
+In this section you can have multiple setting for you upload.
+Those setting can be use in the [Turbo Upload](http://managemedia.codeplex.com/wikipage?title=HttpHandler%20for%20Turbo%20upload) also.
+
+<div style="color: black; background-color: white;">
+
+<pre><span style="color: blue;"><</span><span style="color: #a31515;">add</span> <span style="color: red;">path</span><span style="color: blue;">=</span><span style="color: black;">"</span><span style="color: blue;">~/UserGallery</span><span style="color: black;">"</span> <span style="color: red;">extentions</span><span style="color: blue;">=</span><span style="color: black;">"</span><span style="color: blue;">jpg,jpeg,png,bmp,gif,tif,tiff</span><span style="color: black;">"</span>
+     <span style="color: red;">maximumSize</span><span style="color: blue;">=</span><span style="color: black;">"</span><span style="color: blue;">1048576</span><span style="color: black;">"</span> <span style="color: red;">checkImageSetting</span><span style="color: blue;">=</span><span style="color: black;">"</span><span style="color: blue;">true</span><span style="color: black;">"</span> <span style="color: red;">keepOrginalImage</span><span style="color: blue;">=</span><span style="color: black;">"</span><span style="color: blue;">true" customFileNameType="</span><span style="color: black;">"</span>
+     <span style="color: red;">generateFileName</span><span style="color: blue;">=</span><span style="color: black;">"</span><span style="color: blue;">Auto</span><span style="color: black;">"</span> <span style="color: red;">name</span><span style="color: blue;">=</span><span style="color: black;">"</span><span style="color: blue;">UserGallery</span><span style="color: black;">"</span><span style="color: blue;">></span>
+   <span style="color: blue;"><</span><span style="color: #a31515;">imageSetting</span><span style="color: blue;">></span>
+      ...
+   <span style="color: blue;"></</span><span style="color: #a31515;">imageSetting</span><span style="color: blue;">></span>
+<span style="color: blue;"></</span><span style="color: #a31515;">add</span><span style="color: blue;">></span>
+</pre>
+
+</div>
+
+| **Property** | **Description** |
+| path | the absolute path for save the uploaded file |
+| extentions | valid file for save and upload |
+| maximumSize | the maximum allow size to upload or save the file |
+| checkImageSetting | if file will be a image and also imageSetting have any items is will be resize and affect the uploaded image |
+| keepOrginalImage | if it's will be false the file will be delete after resize; true otherwise (* not recommend to set false *) |
+| generateFileName | GUID:         Generate the new guid for uploaded file name
+Overwrite:   Overwrite the file if the same name is exist in the path
+Auto:          Automatically rename the new file to numeric, ex: File.jpg, File_1.jpg, File_2.jpg, ...
+Custom:     You need a class so inherited of OmidID.IO.SaveMedia.CustomFileNameProvider |
+| name | for file the setting in the collection |
+| customFileNameType | after you set the generateFileName to Custom you must set this property to your type name. ex: "ExampleProject.MyCustomFileName, ExampleProject" _go to: 1.2 section_ |
+
+**1.1\. ImageSetting Item**
+
+<div style="color: black; background-color: white;">
+
+<pre><span style="color: blue;"><</span><span style="color: #a31515;">add</span> <span style="color: red;">name</span><span style="color: blue;">=</span><span style="color: black;">"</span><span style="color: blue;">160</span><span style="color: black;">"</span> <span style="color: red;">saveAs</span><span style="color: blue;">=</span><span style="color: black;">"</span><span style="color: blue;">JPEG</span><span style="color: black;">"</span> <span style="color: red;">background</span><span style="color: blue;">=</span><span style="color: black;">"</span><span style="color: blue;">#FFFFFF</span><span style="color: black;">"</span> <span style="color: red;">saveImmidately</span><span style="color: blue;">=</span><span style="color: black;">"</span><span style="color: blue;">true</span><span style="color: black;">"</span>
+     <span style="color: red;">width</span><span style="color: blue;">=</span><span style="color: black;">"</span><span style="color: blue;">160</span><span style="color: black;">"</span> <span style="color: red;">height</span><span style="color: blue;">=</span><span style="color: black;">"</span><span style="color: blue;">160</span><span style="color: black;">"</span> <span style="color: red;">x</span><span style="color: blue;">=</span><span style="color: black;">"</span><span style="color: blue;">0</span><span style="color: black;">"</span> <span style="color: red;">y</span><span style="color: blue;">=</span><span style="color: black;">"</span><span style="color: blue;">0</span><span style="color: black;">"</span> <span style="color: red;">alpha</span><span style="color: blue;">=</span><span style="color: black;">"</span><span style="color: blue;">1</span><span style="color: black;">"</span> <span style="color: red;">resolutionX</span><span style="color: blue;">=</span><span style="color: black;">"</span><span style="color: blue;">96</span><span style="color: black;">"</span>
+     <span style="color: red;">resolutionY</span><span style="color: blue;">=</span><span style="color: black;">"</span><span style="color: blue;">96</span><span style="color: black;">"</span> <span style="color: red;">changeResolution</span><span style="color: blue;">=</span><span style="color: black;">"</span><span style="color: blue;">false</span><span style="color: black;">"</span> <span style="color: red;">zoom</span><span style="color: blue;">=</span><span style="color: black;">"</span><span style="color: blue;">Corp</span><span style="color: black;">"</span><span style="color: blue;">></span>
+   <span style="color: blue;"><</span><span style="color: #a31515;">foreground</span> <span style="color: red;">...</span> <span style="color: blue;">/></span>
+<span style="color: blue;"></</span><span style="color: #a31515;">add</span><span style="color: blue;">></span>
+</pre>
+
+</div>
+
+| **Property** | **Description** |
+| name | find the save item in the collection and <span style="text-decoration: underline;">sub folder name</span> |
+| saveAs | change the file type if need to change |
+| background | background image path or background color. ex:~/images/frame.png, ex:#ffffff |
+| saveImmidately | if true the image file will be resize and save at the upload time otherwise you have to use handler or runtime generator |
+| width | new size for width |
+| height | new size for height |
+| x | this property will use when you using the background (x position of background to start drawing image) |
+| y | this property will use when you using the background (y position of background to start drawing image) |
+| zoom | - |
+| alpha | opacity of your image between 0.0 - 1.0 |
+| resolutionX | new resolution for width |
+| resolutionY | new resolution for height |
+| changeResolution | if true the resolution will be change on save. |
+| foreground | _go to 1.1.1 section_ |
+
+***Zoom class***
+| **Property** | **Description** |
+| Tile | tile the image in the selected area (x, y, width, height) |
+| Center | insert the image in center of the background |
+| Stretch | stretch the image to width and height |
+| Zoom | zoom the image between the width and height |
+| CenterIfNoZoom | put the image in the center if image is smaller than area |
+| Corp | zoom to small size and remove the other area (facebook style) |
+
+**1.1.1 foreground:**
+
+<div style="color: black; background-color: white;">
+
+<pre><span style="color: blue;"><</span><span style="color: #a31515;">foreground</span> <span style="color: red;">path</span><span style="color: blue;">=</span><span style="color: black;">"</span><span style="color: blue;">~/Images/Watermark.png</span><span style="color: black;">"</span> <span style="color: red;">width</span><span style="color: blue;">=</span><span style="color: black;">"</span><span style="color: blue;">800</span><span style="color: black;">"</span> <span style="color: red;">height</span><span style="color: blue;">=</span><span style="color: black;">"</span><span style="color: blue;">600</span><span style="color: black;">"</span> <span style="color: red;">x</span><span style="color: blue;">=</span><span style="color: black;">"</span><span style="color: blue;">0</span><span style="color: black;">"</span> <span style="color: red;">y</span><span style="color: blue;">=</span><span style="color: black;">"</span><span style="color: blue;">0</span><span style="color: black;">"</span> <span style="color: red;">alpha</span><span style="color: blue;">=</span><span style="color: black;">"</span><span style="color: blue;">1</span><span style="color: black;">"</span> <span style="color: red;">resolutionX</span><span style="color: blue;">=</span><span style="color: black;">"</span><span style="color: blue;">96</span><span style="color: black;">"</span> <span style="color: red;">resolutionY</span><span style="color: blue;">=</span><span style="color: black;">"</span><span style="color: blue;">96</span><span style="color: black;">"</span> <span style="color: red;">changeResolution</span><span style="color: blue;">=</span><span style="color: black;">"</span><span style="color: blue;">false</span><span style="color: black;">"</span> <span style="color: blue;">/></span>
+</pre>
+
+</div>
+
+| **Property** | **Description** |
+| width | new size for width |
+| height | new size for height |
+| x | this property will use when you using the background (x position of background to start drawing image) |
+| y | this property will use when you using the background (y position of background to start drawing image) |
+| zoom | ****Zoom class**** |
+| alpha | opacity of your image between 0.0 - 1.0 |
+| resolutionX | new resolution for width |
+| resolutionY | new resolution for height |
+| changeResolution | if true the resolution will be change on save. |
+
+**1.2 customFileNameType:**
+
+For generate custom file name we have to create a new class inherited of OmidID.IO.SaveMedia.CustomFileNameProvider and set the args.SaveAs to new file name,
+Follow the example:
+
+<div style="color: black; background-color: white;">
+
+<pre><span style="color: blue;">using</span> System;
+<span style="color: blue;">using</span> System.Collections.Generic;
+<span style="color: blue;">using</span> System.Linq;
+<span style="color: blue;">using</span> System.Web;
+<span style="color: blue;">using</span> System.IO;
+
+<span style="color: blue;">namespace</span> MvcApplication1 {
+    <span style="color: blue;">public</span> <span style="color: blue;">class</span> CustomFileName : OmidID.IO.SaveMedia.CustomFileNameProvider {
+
+        <span style="color: blue;">public</span> <span style="color: blue;">override</span> <span style="color: blue;">void</span> GenerateFileName(OmidID.IO.SaveMedia.SavingFileEventArgs args) {
+            <span style="color: blue;">var</span> Extention = Path.GetExtension(args.FileName);
+            <span style="color: blue;">var</span> filename = Guid.NewGuid().ToString() + Extention;
+            <span style="color: blue;">var</span> p = Path.Combine(args.Path, filename);
+
+            args.AppPath += (args.AppPath.EndsWith(<span style="color: #a31515;">"/"</span>) ? <span style="color: #a31515;">""</span> : <span style="color: #a31515;">"/"</span>) + filename;
+            args.SaveAs = p;
+        }
+
+    }
+}
+</pre>
+
+</div>
+
+**2\. The modules section:**
+
+There is the a HttpModule in the Manage Media so that control your deleted or not generate image.
+This module working with Regular expression to detect the url and check the image. you can add the control image exist like this:
+
+<div style="color: black; background-color: white;">
+
+<pre><span style="color: blue;"><</span><span style="color: #a31515;">add</span> <span style="color: red;">match</span><span style="color: blue;">=</span><span style="color: black;">"</span><span style="color: blue;">./UserGallery/(.*)/(.*)</span><span style="color: black;">"</span> <span style="color: red;">item</span><span style="color: blue;">=</span><span style="color: black;">"</span><span style="color: blue;">UserGallery</span><span style="color: black;">"</span> <span style="color: red;">generateFile</span><span style="color: blue;">=</span><span style="color: black;">"</span><span style="color: blue;">true</span><span style="color: black;">"</span> <span style="color: red;">name</span><span style="color: blue;">=</span><span style="color: black;">"</span><span style="color: blue;">CheckGallery</span><span style="color: black;">"</span> <span style="color: blue;">/></span>
+</pre>
+
+</div>
+
+| **Properrty** | **Description** |
+| match | regular expression for detect the url |
+| item | item name from item collection _go to section 1_ |
+| generateFile | if true, the file will be generate after check exist |
+| name | for find the config in the collection |
+
+**2\. The handler section:**
+
+There is the a HttpHandler for generate the image realtime.
+This handler working with Regular expression to detect the url:
+
+<div style="color: black; background-color: white;">
+
+<pre><span style="color: blue;"><</span><span style="color: #a31515;">add</span> <span style="color: red;">match</span><span style="color: blue;">=</span><span style="color: black;">"</span><span style="color: blue;">./UserGallery/(.*)/(.*)</span><span style="color: black;">"</span> <span style="color: red;">item</span><span style="color: blue;">=</span><span style="color: black;">"</span><span style="color: blue;">UserGallery</span><span style="color: black;">"</span> <span style="color: red;">generateFile</span><span style="color: blue;">=</span><span style="color: black;">"</span><span style="color: blue;">true</span><span style="color: black;">"</span> <span style="color: red;">name</span><span style="color: blue;">=</span><span style="color: black;">"</span><span style="color: blue;">CheckGallery</span><span style="color: black;">"</span> <span style="color: blue;">/></span></pre>
+
+</div>
+
+| **Properrty** | **Description** |
+| match | regular expression for detect the url |
+| item | item name from item collection _go to section 1_ |
+| generateFile | if true, the file will be generate after check exist |
+| name | for find the config in the collection |
