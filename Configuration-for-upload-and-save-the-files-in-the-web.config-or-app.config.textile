@@ -92,7 +92,9 @@ Custom:     You need a class so inherited of OmidID.IO.SaveMedia.CustomFileNameP
 | changeResolution | if true the resolution will be change on save. |
 | foreground | _go to 1.1.1 section_ |
 
+
 ***Zoom class***
+
 | **Property** | **Description** |
 | Tile | tile the image in the selected area (x, y, width, height) |
 | Center | insert the image in center of the background |
